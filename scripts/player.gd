@@ -11,9 +11,27 @@ var camera: Camera3D
 var visual: MeshInstance3D
 
 func _ready() -> void:
+	_setup_input()
 	_create_visual()
 	_create_camera()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _setup_input() -> void:
+	_add_key_action("move_left", KEY_A)
+	_add_key_action("move_left", KEY_LEFT)
+	_add_key_action("move_right", KEY_D)
+	_add_key_action("move_right", KEY_RIGHT)
+	_add_key_action("move_forward", KEY_W)
+	_add_key_action("move_forward", KEY_UP)
+	_add_key_action("move_back", KEY_S)
+	_add_key_action("move_back", KEY_DOWN)
+
+func _add_key_action(action_name: String, key_code: Key) -> void:
+	if not InputMap.has_action(action_name):
+		InputMap.add_action(action_name)
+	var key_event := InputEventKey.new()
+	key_event.physical_keycode = key_code
+	InputMap.action_add_event(action_name, key_event)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
