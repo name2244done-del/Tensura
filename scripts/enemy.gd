@@ -1,7 +1,7 @@
 extends Node3D
 
 var health := 55.0
-var player: Node3D
+var player
 var body_mesh: MeshInstance3D
 var label: Label3D
 var attack_timer := 0.0
@@ -38,8 +38,8 @@ func _process(delta: float) -> void:
 		attack_timer -= delta
 		if attack_timer <= 0.0:
 			attack_timer = 1.4
-			player.health = maxf(0.0, player.health - 4.0)
-			player._update_hud()
+			player.set("health", maxf(0.0, float(player.get("health")) - 4.0))
+			player.call("_update_hud")
 
 func take_damage(amount: float) -> void:
 	health -= amount
