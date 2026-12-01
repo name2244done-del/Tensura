@@ -10,7 +10,7 @@ var gravity: float = 9.8
 var camera_pivot: Node3D
 var camera: Camera3D
 var visual: Node3D
-var touch_controls: Node
+var touch_controls
 var is_human_form := false
 var essence := 0
 var level := 1
@@ -229,4 +229,4 @@ func gain_essence(amount: int) -> void:
 func _update_hud() -> void:
 	var main := get_node_or_null("/root/Main")
 	if main != null and main.has_method("update_status"):
-		main.update_status("HUMAN" if is_human_form else "SLIME", level, essence, health, max_health)
+		main.call("update_status", "HUMAN" if is_human_form else "SLIME", level, essence, health, max_health)
