@@ -26,5 +26,5 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
-		body.gain_essence(1)
+		body.call("gain_essence", 1)
 		queue_free()
