@@ -63,7 +63,8 @@ func _physics_process(delta: float) -> void:
 	skill_cooldown = maxf(0.0, skill_cooldown - delta)
 	var input_vector := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	if touch_controls != null:
-		input_vector = touch_controls.move_vector
+		if touch_controls.move_vector.length() > 0.05:
+			input_vector = touch_controls.move_vector
 		if touch_controls.camera_delta.length() > 0.0:
 			_rotate_camera(touch_controls.camera_delta)
 			touch_controls.camera_delta = Vector2.ZERO
